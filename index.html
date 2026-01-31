@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblio - Biggest Bookstore</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo"><i class="fa-solid fa-book-open"></i> Biblio</a>
+        
+        <nav>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-icons">
+            <div class="icon-btn"><i class="fa-solid fa-magnifying-glass"></i></div>
+            <div class="icon-btn">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div style="color: var(--primary-green); font-weight: 700; margin-bottom: 10px;">WELCOME TO BIBLIO</div>
+            <h1>Biggest Bookstore <br>in Europe</h1>
+            <p>Find your next favorite story. We have over 10,000+ books with global delivery options.</p>
+            
+            <div class="hero-features">
+                <div class="feature-item"><i class="fa-solid fa-check-circle"></i> 10,000+ Books</div>
+                <div class="feature-item"><i class="fa-solid fa-truck-fast"></i> Global Delivery</div>
+            </div>
+
+            <button class="btn btn-primary" onclick="document.getElementById('shop').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+        </div>
+        <div class="hero-image">
+            <!-- Placeholder Image for Book Stack -->
+            <img src="https://picsum.photos/seed/bookstack/500/600" alt="Book Stack">
+        </div>
+    </section>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        <div class="banner-content">
+            <div class="banner-text">
+                <h2>20% Off Select Books</h2>
+                <p>Don't miss our special summer sale. Limited time offer.</p>
+            </div>
+            <button class="btn" style="background: white; color: var(--dark-green);">View Sale</button>
+        </div>
+    </div>
+
+    <!-- Shop Section (Functional Tabs) -->
+    <section id="shop" class="shop-section">
+        <div class="section-header">
+            <h2>Trending on Biblio</h2>
+            <p>Choose the most suitable one for you</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'NewRelease')">New Release</button>
+            <button class="tab-btn" onclick="openTab(event, 'PreOrder')">Pre Order Now</button>
+            <button class="tab-btn" onclick="openTab(event, 'TopRated')">Top Rated</button>
+        </div>
+
+        <!-- Tab Content: New Release -->
+        <div id="NewRelease" class="product-grid active">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="badge">New</div>
+                <div class="product-img-wrapper">
+                    <img src="https://picsum.photos/seed/book1/300/400" alt="Book">
+                </div>
+                <div class="product-info">
+                    <h3>The Silent Ocean</h3>
+                    <p class="author">Elena Fisher</p>
+                    <div class="price-row">
+                        <span class="price">$24.00</span>
+                        <button class="add-cart-btn" onclick="addToCart('The Silent Ocean')"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="https://picsum.photos/seed/book2/300/400" alt="Book">
+                </div>
+                <div class="product-info">
+                    <h3>Modern Architecture</h3>
+                    <p class="author">John Doe</p>
+                    <div class="price-row">
+                        <span class="price">$45.00</span>
+                        <button class="add-cart-btn" onclick="addToCart('Modern Architecture')"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="badge">-20%</div>
+                <div class="product-img-wrapper">
+                    <img src="https://picsum.photos/seed/book3/300/400" alt="Book">
+                </div>
+                <div class="product-info">
+                    <h3>Coding for Future</h3>
+                    <p class="author">Sarah Smith</p>
+                    <div class="price-row">
+                        <span class="price">$19.20</span>
+                        <button class="add-cart-btn" onclick="addToCart('Coding for Future')"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+             <!-- Product 4 -->
+             <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="https://picsum.photos/seed/book4/300/400" alt="Book">
+                </div>
+                <div class="product-info">
+                    <h3>Lost in Time</h3>
+                    <p class="author">Michael Brown</p>
+                    <div class="price-row">
+                        <span class="price">$12.00</span>
+                        <button class="add-cart-btn" onclick="addToCart('Lost in Time')"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: Pre Order -->
+        <div id="PreOrder" class="product-grid">
+            <div class="product-card">
+                <div class="badge" style="background: #F59E0B;">Pre-Order</div>
+                <div class="product-img-wrapper">
+                    <img src="https://picsum.photos/seed/book5/300/400" alt="Book">
+                </div>
+                <div class="product-info">
+                    <h3>Stars Beyond</h3>
+                    <p class="author">Carl Sagan</p>
+                    <div class="price-row">
+                        <span class="price">$30.00</span>
+                        <button class="add-cart-btn" onclick="addToCart('Stars Beyond')"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="badge" style="background: #F59E0B;">Pre-Order</div>
+                <div class="product-img-wrapper">
+                    <img src="https://picsum.photos/seed/book6/300/400" alt="Book">
+                </div>
+                <div class="product-info">
+                    <h3>The Last Chef</h3>
+                    <p class="author">Gordon R.</p>
+                    <div class="price-row">
+                        <span class="price">$28.00</span>
+                        <button class="add-cart-btn" onclick="addToCart('The Last Chef')"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: Top Rated -->
+        <div id="TopRated" class="product-grid">
+            <div class="product-card">
+                <div class="badge" style="background: #EF4444;">Best Seller</div>
+                <div class="product-img-wrapper">
+                    <img src="https://picsum.photos/seed/book7/300/400" alt="Book">
+                </div>
+                <div class="product-info">
+                    <h3>Psychology 101</h3>
+                    <p class="author">Dr. Phil</p>
+                    <div class="price-row">
+                        <span class="price">$15.00</span>
+                        <button class="add-cart-btn" onclick="addToCart('Psychology 101')"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+             <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="https://picsum.photos/seed/book8/300/400" alt="Book">
+                </div>
+                <div class="product-info">
+                    <h3>History of Art</h3>
+                    <p class="author">Vinci</p>
+                    <div class="price-row">
+                        <span class="price">$55.00</span>
+                        <button class="add-cart-btn" onclick="addToCart('History of Art')"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+             <div class="product-card">
+                <div class="product-img-wrapper">
+                    <img src="https://picsum.photos/seed/book9/300/400" alt="Book">
+                </div>
+                <div class="product-info">
+                    <h3>Nature's Call</h3>
+                    <p class="author">Jane G.</p>
+                    <div class="price-row">
+                        <span class="price">$18.00</span>
+                        <button class="add-cart-btn" onclick="addToCart('Nature\'s Call')"><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="categories-section">
+        <h2>Top Categories</h2>
+        <div class="cat-grid">
+            <div class="cat-item">
+                <div class="cat-icon"><i class="fa-solid fa-feather"></i></div>
+                <span>Fiction</span>
+            </div>
+            <div class="cat-item">
+                <div class="cat-icon"><i class="fa-solid fa-flask"></i></div>
+                <span>Science</span>
+            </div>
+            <div class="cat-item">
+                <div class="cat-icon"><i class="fa-solid fa-landmark"></i></div>
+                <span>History</span>
+            </div>
+            <div class="cat-item">
+                <div class="cat-icon"><i class="fa-solid fa-palette"></i></div>
+                <span>Art</span>
+            </div>
+            <div class="cat-item">
+                <div class="cat-icon"><i class="fa-solid fa-ghost"></i></div>
+                <span>Horror</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem; color: white;">
+                    <i class="fa-solid fa-book-open"></i> Biblio
+                </div>
+                <p style="color: #d1d5db; font-size: 0.9rem;">
+                    Providing knowledge to the world since 2023. Join our community of readers.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#shop">Shop</a></li>
+                    <li><a href="#categories">Categories</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Care</h4>
+                <ul>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Shipping Policy</a></li>
+                    <li><a href="#">Returns</a></li>
+                    <li><a href="#">Order Status</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 Biblio. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Toast Notification Element -->
+    <div id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toast-msg">Added to cart</span></div>
+
+    <script>
+        // --- 1. Mobile Menu Toggle ---
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // --- 2. Functional Tabs Logic ---
+        function openTab(evt, tabName) {
+            // Hide all tab content
+            var tabContent = document.getElementsByClassName("product-grid");
+            for (var i = 0; i < tabContent.length; i++) {
+                tabContent[i].style.display = "none";
+                tabContent[i].classList.remove("active");
+            }
+
+            // Remove active class from all buttons
+            var tabLinks = document.getElementsByClassName("tab-btn");
+            for (var i = 0; i < tabLinks.length; i++) {
+                tabLinks[i].className = tabLinks[i].className.replace(" active", "");
+            }
+
+            // Show the current tab, and add an "active" class to the button that opened the tab
+            document.getElementById(tabName).style.display = "grid";
+            // Small timeout to allow display grid to apply before adding active class for animation
+            setTimeout(() => {
+                document.getElementById(tabName).classList.add("active");
+            }, 10);
+            evt.currentTarget.className += " active";
+        }
+
+        // --- 3. Add to Cart Logic (Toast Notification) ---
+        let cartTotal = 0;
+        const cartCountEl = document.getElementById('cartCount');
+
+        function addToCart(bookTitle) {
+            // Increment cart count
+            cartTotal++;
+            cartCountEl.innerText = cartTotal;
+
+            // Show Toast
+            const toast = document.getElementById("toast");
+            const toastMsg = document.getElementById("toast-msg");
+            toastMsg.innerText = `"${bookTitle}" added to cart!`;
+            
+            toast.className = "show";
+
+            // Hide after 3 seconds
+            setTimeout(function(){ 
+                toast.className = toast.className.replace("show", ""); 
+            }, 3000);
+        }
+
+        // --- 4. Smooth Scroll for Navigation Links (Fallback) ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                navLinks.classList.remove('active'); // Close mobile menu if open
+                
+                const icon = menuToggle.querySelector('i');
+                if(icon.classList.contains('fa-xmark')){
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
